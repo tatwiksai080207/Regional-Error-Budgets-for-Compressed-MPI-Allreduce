@@ -1,0 +1,19 @@
+#!/bin/bash
+#PBS -N BT200_recheck
+#PBS -q workq
+#PBS -l nodes=compute00:ppn=10+compute06:ppn=10
+#PBS -l walltime=00:05:00
+#PBS -j oe
+set -eo pipefail
+root=/home/student4/BT2024200
+cd "$root"
+source "$root/scripts/env.sh"
+export OMP_NUM_THREADS=10 I_MPI_PIN_DOMAIN=socket OMP_DYNAMIC=FALSE
+hosts=$(sort -u "$PBS_NODEFILE" | paste -sd, -)
+test "$(sort -u "$PBS_NODEFILE" | wc -l)" -eq 2
+date
+echo "PBS hosts $hosts"
+for kernel in 0 1 2; do
+    mpirun -hosts "$hosts" -ppn 1 -np 2 "$root/src/zccl-baseline/examples/compression_allreduce" -v 1 -s 8388608 -l 8388608 -i 5 -w 2 -k "$kernel" -f "$root/datasets/nyx_646MB_" -r 1e-4 -b 36
+done
+echo COMPLETE

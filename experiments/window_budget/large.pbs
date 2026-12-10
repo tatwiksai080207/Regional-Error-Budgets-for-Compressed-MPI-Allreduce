@@ -1,0 +1,26 @@
+#!/bin/bash
+#PBS -N BT200_large
+#PBS -q workq
+#PBS -l nodes=compute00:ppn=20+compute06:ppn=20
+#PBS -l walltime=00:10:00
+#PBS -j oe
+set -eo pipefail
+root=/home/student4/BT2024200
+cd "$root/audit_20261209_windows"
+source "$root/scripts/env.sh"
+export OMP_NUM_THREADS=10 OMP_DYNAMIC=FALSE I_MPI_PIN_DOMAIN=socket
+run="$PWD/runs/$PBS_JOBID"
+mkdir "$run"
+exec > "$run/output.log" 2>&1
+sort -u "$PBS_NODEFILE" > "$run/hosts"
+test "$(wc -l < "$run/hosts")" -eq 2
+cat "$run/hosts"
+sha256sum compare_64m compare_large.c large.pbs
+echo "PAYLOAD_MIB 64"
+for field in baryon_density dark_matter_density; do
+    for offset in 0 128; do
+        echo "OFFSET_MIB $offset"
+        mpirun -f "$run/hosts" -ppn 1 -np 2 ./compare_64m "$root/datasets/$field.f32" "$offset"
+    done
+done
+echo COMPLETE

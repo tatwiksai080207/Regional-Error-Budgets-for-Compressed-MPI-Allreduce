@@ -1,0 +1,21 @@
+#!/bin/bash
+#PBS -N BT200_frozen
+#PBS -q workq
+#PBS -l nodes=compute00:ppn=20
+#PBS -l walltime=00:06:00
+#PBS -j oe
+cd /home/student4/BT2024200/audit_20261209_windows || exit 1
+source /home/student4/BT2024200/scripts/env.sh
+set -eo pipefail
+run="$PWD/runs/$PBS_JOBID"
+mkdir "$run"
+exec > "$run/output.log" 2>&1
+hostname
+date
+echo "18c385fc1610b903ecec1991e394e994  sc24-artifact.zip" | md5sum -c -
+export I_MPI_CC=gcc OMP_NUM_THREADS=8 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores
+export I_MPI_FABRICS=shm I_MPI_FALLBACK=0 I_MPI_PIN_DOMAIN=socket
+for k in 0 1 2; do
+    mpirun -np 2 -ppn 2 ./frozen_build/sc24 -v 0 -s 8388608 -l 8388608 -i 5 -w 2 -k "$k" -f /home/student4/BT2024200/datasets/nyx_646MB_ -r 1e-4 -b 36
+done
+echo COMPLETE

@@ -1,0 +1,6 @@
+Wed Dec  9 19:34:47 IST 2026
+PBS hosts compute00.local,compute06.local
+Compression-accelerated Kernel 0 For datasize: 8388608 bytes, the avg_time is 4694.819450 us, the max_time is 4809.427261 us, the min_time is 4580.211639 us
+Compression-accelerated Kernel 1 For datasize: 8388608 bytes, the avg_time is 14054.679871 us, the max_time is 14246.559143 us, the min_time is 13862.800598 us
+Compression-accelerated Kernel 2 For datasize: 8388608 bytes, the avg_time is 18883.967400 us, the max_time is 19196.128845 us, the min_time is 18571.805954 us
+COMPLETE

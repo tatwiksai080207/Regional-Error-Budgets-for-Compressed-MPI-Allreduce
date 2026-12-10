@@ -1,0 +1,82 @@
+=== Running Multi-Node Allreduce Reproduction on Thu Nov  5 12:23:12 IST 2026 ===
+Allocated 4 compute nodes:
+compute00.local
+compute01.local
+compute02.local
+compute03.local
+=== PART 1: Message Size Scaling Across 4 Nodes (SC24 Figure 11) ===
+======================================================================
+[SizeScaling] Nodes: 4 | Size: 52428800 B (50 MB) | Kernel: 0 (Native_MPI)
+Compression-accelerated Kernel 0 For datasize: 52428800 bytes, the avg_time is 81002.970537 us, the max_time is 82208.951314 us, the min_time is 79847.971598 us
+======================================================================
+[SizeScaling] Nodes: 4 | Size: 52428800 B (50 MB) | Kernel: 1 (C-Coll_DOC)
+Compression-accelerated Kernel 1 For datasize: 52428800 bytes, the avg_time is 120020.985603 us, the max_time is 122669.378916 us, the min_time is 119057.019552 us
+======================================================================
+[SizeScaling] Nodes: 4 | Size: 52428800 B (50 MB) | Kernel: 2 (hZCCL_Homo)
+Compression-accelerated Kernel 2 For datasize: 52428800 bytes, the avg_time is 168797.055880 us, the max_time is 173862.934113 us, the min_time is 166424.036026 us
+======================================================================
+[SizeScaling] Nodes: 4 | Size: 104857600 B (100 MB) | Kernel: 0 (Native_MPI)
+Compression-accelerated Kernel 0 For datasize: 104857600 bytes, the avg_time is 161846.339703 us, the max_time is 164194.107056 us, the min_time is 159408.569336 us
+======================================================================
+[SizeScaling] Nodes: 4 | Size: 104857600 B (100 MB) | Kernel: 1 (C-Coll_DOC)
+Compression-accelerated Kernel 1 For datasize: 104857600 bytes, the avg_time is 264023.602009 us, the max_time is 272109.587987 us, the min_time is 258328.517278 us
+======================================================================
+[SizeScaling] Nodes: 4 | Size: 104857600 B (100 MB) | Kernel: 2 (hZCCL_Homo)
+Compression-accelerated Kernel 2 For datasize: 104857600 bytes, the avg_time is 319934.745630 us, the max_time is 327772.617340 us, the min_time is 315383.036931 us
+======================================================================
+[SizeScaling] Nodes: 4 | Size: 209715200 B (200 MB) | Kernel: 0 (Native_MPI)
+Compression-accelerated Kernel 0 For datasize: 209715200 bytes, the avg_time is 358396.351337 us, the max_time is 363177.696864 us, the min_time is 353229.681651 us
+======================================================================
+[SizeScaling] Nodes: 4 | Size: 209715200 B (200 MB) | Kernel: 1 (C-Coll_DOC)
+Compression-accelerated Kernel 1 For datasize: 209715200 bytes, the avg_time is 555436.213811 us, the max_time is 560053.904851 us, the min_time is 546810.944875 us
+======================================================================
+[SizeScaling] Nodes: 4 | Size: 209715200 B (200 MB) | Kernel: 2 (hZCCL_Homo)
+Compression-accelerated Kernel 2 For datasize: 209715200 bytes, the avg_time is 639008.661111 us, the max_time is 646699.666977 us, the min_time is 634786.923726 us
+======================================================================
+[SizeScaling] Nodes: 4 | Size: 419430400 B (400 MB) | Kernel: 0 (Native_MPI)
+Compression-accelerated Kernel 0 For datasize: 419430400 bytes, the avg_time is 705148.756504 us, the max_time is 712937.593460 us, the min_time is 694087.584813 us
+======================================================================
+[SizeScaling] Nodes: 4 | Size: 419430400 B (400 MB) | Kernel: 1 (C-Coll_DOC)
+Compression-accelerated Kernel 1 For datasize: 419430400 bytes, the avg_time is 1179458.240668 us, the max_time is 1185510.714849 us, the min_time is 1176159.938176 us
+======================================================================
+[SizeScaling] Nodes: 4 | Size: 419430400 B (400 MB) | Kernel: 2 (hZCCL_Homo)
+Compression-accelerated Kernel 2 For datasize: 419430400 bytes, the avg_time is 1305958.171686 us, the max_time is 1315903.981527 us, the min_time is 1301645.358404 us
+======================================================================
+[SizeScaling] Nodes: 4 | Size: 629145600 B (600 MB) | Kernel: 0 (Native_MPI)
+Compression-accelerated Kernel 0 For datasize: 629145600 bytes, the avg_time is 1174388.587475 us, the max_time is 1181872.685750 us, the min_time is 1162616.729736 us
+======================================================================
+[SizeScaling] Nodes: 4 | Size: 629145600 B (600 MB) | Kernel: 1 (C-Coll_DOC)
+Compression-accelerated Kernel 1 For datasize: 629145600 bytes, the avg_time is 1709584.236145 us, the max_time is 1717783.371607 us, the min_time is 1698868.910472 us
+======================================================================
+[SizeScaling] Nodes: 4 | Size: 629145600 B (600 MB) | Kernel: 2 (hZCCL_Homo)
+Compression-accelerated Kernel 2 For datasize: 629145600 bytes, the avg_time is 1964616.398017 us, the max_time is 1968984.603882 us, the min_time is 1957855.939865 us
+=== PART 2: Node Scaling (2 Nodes vs 4 Nodes) on 600 MB (SC24 Figure 12) ===
+======================================================================
+[NodeScaling] Nodes: 2 | Size: 629145600 B (600 MB) | Kernel: 0 (Native_MPI)
+Compression-accelerated Kernel 0 For datasize: 629145600 bytes, the avg_time is 802503.983180 us, the max_time is 806828.022003 us, the min_time is 798179.944356 us
+======================================================================
+[NodeScaling] Nodes: 2 | Size: 629145600 B (600 MB) | Kernel: 1 (C-Coll_DOC)
+Compression-accelerated Kernel 1 For datasize: 629145600 bytes, the avg_time is 1538878.838221 us, the max_time is 1545167.446136 us, the min_time is 1532590.230306 us
+======================================================================
+[NodeScaling] Nodes: 2 | Size: 629145600 B (600 MB) | Kernel: 2 (hZCCL_Homo)
+Compression-accelerated Kernel 2 For datasize: 629145600 bytes, the avg_time is 1762709.657351 us, the max_time is 1767727.692922 us, the min_time is 1757691.621780 us
+=== All Collective Benchmarks Finished Successfully ===
+experiment,nodes,size_bytes,size_mb,kernel,kernel_name,avg_time_us,max_time_us,min_time_us
+SizeScaling,4,52428800,50,0,Native_MPI,81002.970537,82208.951314,79847.971598
+SizeScaling,4,52428800,50,1,C-Coll_DOC,120020.985603,122669.378916,119057.019552
+SizeScaling,4,52428800,50,2,hZCCL_Homo,168797.055880,173862.934113,166424.036026
+SizeScaling,4,104857600,100,0,Native_MPI,161846.339703,164194.107056,159408.569336
+SizeScaling,4,104857600,100,1,C-Coll_DOC,264023.602009,272109.587987,258328.517278
+SizeScaling,4,104857600,100,2,hZCCL_Homo,319934.745630,327772.617340,315383.036931
+SizeScaling,4,209715200,200,0,Native_MPI,358396.351337,363177.696864,353229.681651
+SizeScaling,4,209715200,200,1,C-Coll_DOC,555436.213811,560053.904851,546810.944875
+SizeScaling,4,209715200,200,2,hZCCL_Homo,639008.661111,646699.666977,634786.923726
+SizeScaling,4,419430400,400,0,Native_MPI,705148.756504,712937.593460,694087.584813
+SizeScaling,4,419430400,400,1,C-Coll_DOC,1179458.240668,1185510.714849,1176159.938176
+SizeScaling,4,419430400,400,2,hZCCL_Homo,1305958.171686,1315903.981527,1301645.358404
+SizeScaling,4,629145600,600,0,Native_MPI,1174388.587475,1181872.685750,1162616.729736
+SizeScaling,4,629145600,600,1,C-Coll_DOC,1709584.236145,1717783.371607,1698868.910472
+SizeScaling,4,629145600,600,2,hZCCL_Homo,1964616.398017,1968984.603882,1957855.939865
+NodeScaling,2,629145600,600,0,Native_MPI,802503.983180,806828.022003,798179.944356
+NodeScaling,2,629145600,600,1,C-Coll_DOC,1538878.838221,1545167.446136,1532590.230306
+NodeScaling,2,629145600,600,2,hZCCL_Homo,1762709.657351,1767727.692922,1757691.621780

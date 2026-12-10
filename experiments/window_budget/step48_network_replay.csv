@@ -1,0 +1,3 @@
+job,hosts,tight_ms,regional_ms,regional_change_pct
+35573,compute01.local+compute04.local,2.8530355,2.7375220000000002,-4.048792943515755
+35574,compute02.local+compute03.local,2.884507,2.774954,-3.797980036103221

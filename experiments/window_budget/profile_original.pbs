@@ -1,0 +1,27 @@
+#!/bin/bash
+#PBS -N BT200_profile
+#PBS -q workq
+#PBS -l nodes=compute01:ppn=20+compute04:ppn=20
+#PBS -l walltime=00:08:00
+#PBS -j oe
+set -eo pipefail
+root=/home/student4/BT2024200
+cd "$root/audit_20261209_windows"
+source "$root/scripts/env.sh"
+export OMP_NUM_THREADS=10 OMP_DYNAMIC=FALSE I_MPI_PIN_DOMAIN=socket
+run="$PWD/runs/$PBS_JOBID"
+mkdir "$run"
+exec > "$run/output.log" 2>&1
+sort -u "$PBS_NODEFILE" > "$run/hosts"
+test "$(wc -l < "$run/hosts")" -eq 2
+cat "$run/hosts"
+sha256sum adaptive/profile_steps adaptive/profile_steps.c adaptive/profile_probe.h \
+    adaptive/profile_wave_coll.c adaptive/profile_original.pbs adaptive/compare.c adaptive/adaptive_plan.h
+for step in 01 24 48; do
+    file="$PWD/adaptive/Pf$step.f32"
+    test "$(stat -c %s "$file")" -eq 100000000
+    sha256sum "$file"
+    echo "CASE $step"
+    mpirun -f "$run/hosts" -ppn 1 -np 2 ./adaptive/profile_steps "$file"
+done
+echo COMPLETE

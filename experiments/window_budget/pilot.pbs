@@ -1,0 +1,35 @@
+#!/bin/bash
+#PBS -N BT200_budget
+#PBS -q workq
+#PBS -l nodes=compute00:ppn=20+compute06:ppn=20
+#PBS -l walltime=00:12:00
+#PBS -j oe
+set -eo pipefail
+cd /home/student4/BT2024200/audit_20261209_windows
+root=/home/student4/BT2024200
+source "$root/scripts/env.sh"
+wave="$root/src/DirectHC-Wave"
+zccl="$root/install/zccl-baseline"
+run="$PWD/runs/$PBS_JOBID"
+mkdir "$run"
+exec > "$run/output.log" 2>&1
+date
+sort -u "$PBS_NODEFILE" > "$run/hosts"
+cat "$run/hosts"
+test "$(wc -l < "$run/hosts")" -eq 2
+export I_MPI_CC=gcc I_MPI_FABRICS=shm:ofa I_MPI_FALLBACK=0
+export OMP_NUM_THREADS=10 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores I_MPI_PIN_DOMAIN=socket
+export LD_LIBRARY_PATH="$zccl/lib:$LD_LIBRARY_PATH"
+sha256sum compare compare.c frozen_build/sc24 pilot.pbs "$wave"/directhc_wave*.[ch] "$zccl/lib/libZCCL.so.1.0.0"
+for k in 0 1 2; do
+    mpirun -f "$run/hosts" -ppn 1 -np 2 ./frozen_build/sc24 -v 0 -s 8388608 -l 8388608 -i 5 -w 2 -k "$k" -f "$root/datasets/nyx_646MB_" -r 1e-4 -b 36
+done
+for field in baryon_density dark_matter_density CLDHGH_1_1800_3600; do
+    echo "OFFSET_MIB 0"
+    mpirun -f "$run/hosts" -ppn 1 -np 2 ./compare "$root/datasets/$field.f32"
+done
+for field in baryon_density dark_matter_density; do
+    echo "OFFSET_MIB 128"
+    mpirun -f "$run/hosts" -ppn 1 -np 2 ./compare "$root/datasets/$field.f32" 128
+done
+echo COMPLETE
